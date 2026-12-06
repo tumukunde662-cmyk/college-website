@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=43a25b9e-a20b-4b16-b4a0-953adea4cfb4
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - ST AUGUSTINE INTERNATIONAL SCHOOL</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/logos/st-augustine-logo.svg" alt="St Augustine International School Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href='home.html'>Home</a></li>
+            <li><a href='about.html'>About</a></li>
+            <li><a href='contact.html'>Contact</a></li>
+            <li><a href='register.html'>Register</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-hero compact-hero">
+        <div class="page-hero-inner">
+            <span class="eyebrow">Get in touch</span>
+            <h1>Contact Us</h1>
+            <p>We’re here to answer your questions and help your child begin the next chapter.</p>
+        </div>
+    </header>
+
+    <div class="register-container contact-layout">
+        <section class="register-section contact-panel">
+            <div class="contact-info-box">
+                <h3>School Contact</h3>
+                <p><strong>Phone:</strong> 077748346473</p>
+                <p><strong>Email:</strong> tumukunde662@gmail.com</p>
+                <p><small>Netlify will send form submissions to this email after deployment.</small></p>
+            </div>
+
+            <form id="contactForm" name="contact" method="POST" action="/.netlify/functions/contact" class="contact-form">
+                <h2>Send a Message</h2>
+
+                <label for="name">Student / Parent Name:</label>
+                <input type="text" id="name" name="name" required placeholder="JULIO CITY">
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required placeholder="student@staugustine.com">
+
+                <label for="subject">Inquiry Type:</label>
+                <select id="subject" name="subject" required>
+                    <option value="">Select an option</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Admissions">Admissions</option>
+                    <option value="Feedback">Feedback</option>
+                </select>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <button type="submit" class="btn-register">Submit Message</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contactForm');
+            if (!form) return;
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+
+                const data = Object.fromEntries(new FormData(form).entries());
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json().catch(() => ({}));
+
+                if (response.ok) {
+                    window.location.href = 'success.html';
+                    return;
+                }
+
+                alert(result.error || 'Something went wrong. Please try again or email us directly.');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg width="360" height="120" viewBox="0 0 360 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="120" rx="18" fill="#F7F2E9"/>
+  <g transform="translate(12 12)">
+    <rect x="0" y="0" width="96" height="96" rx="20" fill="#0F4D2B"/>
+    <path d="M22 27.5V69.5C22 73.1 24.9 76 28.5 76H67.5C71.1 76 74 73.1 74 69.5V27.5C74 23.9 71.1 21 67.5 21H28.5C24.9 21 22 23.9 22 27.5Z" fill="#D4AF37" fill-opacity="0.18"/>
+    <path d="M43 28L48.5 40.5L61 41.5L51.5 49.5L55 62L43 54.5L31 62L34.5 49.5L25 41.5L37.5 40.5L43 28Z" fill="#F6E7B0"/>
+    <path d="M40 24H46V43H40V24ZM25 48H61V54H25V48Z" fill="#F6E7B0"/>
+  </g>
+  <g transform="translate(120 26)">
+    <text x="0" y="34" fill="#0F4D2B" font-family="Georgia, serif" font-size="30" font-weight="700" letter-spacing="1.2">ST AUGUSTINE</text>
+    <text x="0" y="62" fill="#4D4D4D" font-family="Arial, sans-serif" font-size="16" letter-spacing="2">INTERNATIONAL SCHOOL</text>
+  </g>
+</svg>

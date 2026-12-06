@@ -1,0 +1,16 @@
+{
+  "name": "college-website",
+  "version": "1.0.0",
+  "description": "College website with SQLite database support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16"
+  }
+}

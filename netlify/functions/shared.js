@@ -1,0 +1,151 @@
+const { createClient } = require('@supabase/supabase-js');
+const nodemailer = require('nodemailer');
+const {
+  saveRegistration: saveLocalRegistration,
+  saveContactMessage: saveLocalContactMessage
+} = require('../../database');
+
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const EMAIL_TO = process.env.EMAIL_TO || 'tumukunde662@gmail.com';
+const EMAIL_FROM = process.env.EMAIL_FROM || process.env.GMAIL_USER || process.env.SMTP_USER || 'noreply@staugustine.school';
+const GMAIL_USER = process.env.GMAIL_USER;
+const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD;
+const SMTP_HOST = process.env.SMTP_HOST;
+const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
+const SMTP_USER = process.env.SMTP_USER || GMAIL_USER;
+const SMTP_PASS = process.env.SMTP_PASS || GMAIL_APP_PASSWORD;
+const SMTP_SECURE = process.env.SMTP_SECURE === 'true' || SMTP_PORT === 465;
+
+const supabase = SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY
+  ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
+  : null;
+
+function createTransporter() {
+  if (GMAIL_USER && GMAIL_APP_PASSWORD) {
+    return nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: GMAIL_USER,
+        pass: GMAIL_APP_PASSWORD
+      }
+    });
+  }
+
+  if (SMTP_HOST && SMTP_USER && SMTP_PASS) {
+    return nodemailer.createTransport({
+      host: SMTP_HOST,
+      port: SMTP_PORT,
+      secure: SMTP_SECURE,
+      auth: {
+        user: SMTP_USER,
+        pass: SMTP_PASS
+      }
+    });
+  }
+
+  return null;
+}
+
+const transporter = createTransporter();
+
+function parseRequestBody(body, contentType = '') {
+  if (!body) {
+    return {};
+  }
+
+  const rawBody = typeof body === 'string' ? body : JSON.stringify(body);
+
+  if (typeof body === 'object' && !Array.isArray(body)) {
+    return body;
+  }
+
+  const normalizedContentType = (contentType || '').toLowerCase();
+
+  if (normalizedContentType.includes('application/json')) {
+    return JSON.parse(rawBody || '{}');
+  }
+
+  if (normalizedContentType.includes('application/x-www-form-urlencoded') || normalizedContentType.includes('multipart/form-data')) {
+    const params = new URLSearchParams(rawBody);
+    return Object.fromEntries(params.entries());
+  }
+
+  try {
+    return JSON.parse(rawBody || '{}');
+  } catch (error) {
+    const params = new URLSearchParams(rawBody);
+    return Object.fromEntries(params.entries());
+  }
+}
+
+async function saveRegistration(data) {
+  if (!supabase) {
+    return saveLocalRegistration(data);
+  }
+
+  const { data: row, error } = await supabase
+    .from('registrations')
+    .insert([
+      {
+        username: data.username,
+        dob: data.dob,
+        grade: data.grade,
+        parent_name: data.parent_name,
+        parent_contact: data.parent_contact,
+        parent_email: data.parent_email,
+        password: data.password
+      }
+    ])
+    .select()
+    .single();
+
+  if (error) throw error;
+  return row;
+}
+
+async function saveContactMessage(data) {
+  if (!supabase) {
+    return saveLocalContactMessage(data);
+  }
+
+  const { data: row, error } = await supabase
+    .from('contact_messages')
+    .insert([
+      {
+        name: data.name,
+        email: data.email,
+        subject: data.subject,
+        message: data.message
+      }
+    ])
+    .select()
+    .single();
+
+  if (error) throw error;
+  return row;
+}
+
+async function sendEmail(subject, html) {
+  if (!transporter) {
+    throw new Error('Email is not configured. Add GMAIL_USER and GMAIL_APP_PASSWORD or SMTP_HOST/SMTP_USER/SMTP_PASS in Netlify environment variables.');
+  }
+
+  try {
+    await transporter.sendMail({
+      from: `"St Augustine Website" <${EMAIL_FROM}>`,
+      to: EMAIL_TO,
+      subject,
+      html
+    });
+  } catch (error) {
+    throw new Error(`Failed to send email: ${error.message}`);
+  }
+}
+
+module.exports = {
+  saveRegistration,
+  saveContactMessage,
+  sendEmail,
+  parseRequestBody
+};

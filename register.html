@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=43a25b9e-a20b-4b16-b4a0-953adea4cfb4
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ST AUGUSTINE INTERNATIONAL SCHOOL - Register</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="images/logos/st-augustine-logo.svg" alt="St Augustine International School Logo">
+      </div>
+      <ul class="nav-links">
+        <li><a href='home.html'>Home</a></li>
+        <li><a href='about.html'>About</a></li>
+        <li><a href='contact.html'>Contact</a></li>
+      
+      </ul>
+    </nav>
+    <header class="page-hero compact-hero">
+      <div class="page-hero-inner">
+        <span class="eyebrow">Admission</span>
+        <h1>Student Registration</h1>
+        <p>Begin your child’s journey in a school that values growth, excellence, and belonging.</p>
+      </div>
+    </header>
+
+    <div class="register-container register-layout">
+      <section class="register-section register-panel">
+        <h2>STUDENT REGISTRATION FORM</h2>
+        <h3>St Augustine International School Student Registration</h3>
+        <p>
+          Please fill out the form below to register as a student at St
+          Augustine International School. All fields are required.
+        </p>
+        <p><strong>Submission email:</strong> tumukunde662@gmail.com</p>
+        <form id="registrationForm" name="registration" method="POST" action="/.netlify/functions/register" class="register-form">
+
+          <label for="username">Full Name:</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            placeholder="juliocity"
+          />
+
+          <label for="dob">Date of Birth:</label>
+          <input type="date" id="dob" name="dob" required />
+
+          <label for="grade">Grade:</label>
+          <select id="grade" name="grade" required>
+            <option value="">Select grade</option>
+            <option value="grade 1">Grade 1</option>
+            <option value="grade 2">Grade 2</option>
+            <option value="grade 3">Grade 3</option>
+          </select>
+
+          <label for="parent_name">Parent/Guardian Name:</label>
+          <input
+            type="text"
+            id="parent_name"
+            name="parent_name"
+            required
+            placeholder="Mary"
+          />
+
+          <label for="parent_contact">Parent/Guardian Contact Number:</label>
+          <input
+            type="tel"
+            id="parent_contact"
+            name="parent_contact"
+            required
+            placeholder="0346483689"
+          />
+
+          <label for="parent_email">Parent/Guardian Email:</label>
+          <input
+            type="email"
+            id="parent_email"
+            name="parent_email"
+            required
+            placeholder="john@example.com"
+          />
+
+          <label for="password">Personal Password:</label>
+          <input type="password" id="password" name="password" required />
+
+          <button type="submit" class="btn-register">Register</button>
+        </form>
+      </section>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('registrationForm');
+        if (!form) return;
+
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+
+          const data = Object.fromEntries(new FormData(form).entries());
+          const response = await fetch(form.action, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(data)
+          });
+
+          const result = await response.json().catch(() => ({}));
+
+          if (response.ok) {
+            window.location.href = 'success.html';
+            return;
+          }
+
+          alert(result.error || 'Something went wrong. Please try again or email us directly.');
+        });
+      });
+    </script>
+  </body>
+</html>
+
+/
