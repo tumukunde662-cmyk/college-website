@@ -1,9 +1,5 @@
 const { createClient } = require('@supabase/supabase-js');
 const nodemailer = require('nodemailer');
-const {
-  saveRegistration: saveLocalRegistration,
-  saveContactMessage: saveLocalContactMessage
-} = require('../../database');
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -81,7 +77,17 @@ function parseRequestBody(body, contentType = '') {
 
 async function saveRegistration(data) {
   if (!supabase) {
-    return saveLocalRegistration(data);
+    return {
+      id: null,
+      username: data.username,
+      dob: data.dob,
+      grade: data.grade,
+      parent_name: data.parent_name,
+      parent_contact: data.parent_contact,
+      parent_email: data.parent_email,
+      created_at: new Date().toISOString(),
+      storage: 'email-only'
+    };
   }
 
   const { data: row, error } = await supabase
@@ -106,7 +112,15 @@ async function saveRegistration(data) {
 
 async function saveContactMessage(data) {
   if (!supabase) {
-    return saveLocalContactMessage(data);
+    return {
+      id: null,
+      name: data.name,
+      email: data.email,
+      subject: data.subject,
+      message: data.message,
+      created_at: new Date().toISOString(),
+      storage: 'email-only'
+    };
   }
 
   const { data: row, error } = await supabase
@@ -175,20 +189,47 @@ function createRegistrationCsv(data) {
 }
 
 async function sendEmail(subject, html, attachments = []) {
-  if (!transporter) {
+  if (transporter) {
+    try {
+      await transporter.sendMail({
+        from: `"St Augustine Website" <${EMAIL_FROM}>`,
+        to: EMAIL_TO,
+        subject,
+        html,
+        attachments
+      });
+      return;
+    } catch (error) {
+      throw new Error(`Failed to send email: ${error.message}`);
+    }
+  }
+
+  if (process.env.FORM_SUBMIT_FALLBACK === 'false') {
     throw new Error('Email is not configured. Add GMAIL_USER and GMAIL_APP_PASSWORD or SMTP_HOST/SMTP_USER/SMTP_PASS in Netlify environment variables.');
   }
 
-  try {
-    await transporter.sendMail({
-      from: `"St Augustine Website" <${EMAIL_FROM}>`,
-      to: EMAIL_TO,
-      subject,
-      html,
-      attachments
-    });
-  } catch (error) {
-    throw new Error(`Failed to send email: ${error.message}`);
+  const plainText = html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(EMAIL_TO)}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      _subject: subject,
+      _template: 'table',
+      _captcha: 'false',
+      message: plainText
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error(`Email fallback failed with status ${response.status}. Configure GMAIL_USER and GMAIL_APP_PASSWORD in Netlify.`);
   }
 }
 

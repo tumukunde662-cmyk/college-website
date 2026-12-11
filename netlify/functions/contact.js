@@ -1,4 +1,4 @@
-const { saveContactMessage, sendEmail, parseRequestBody } = require('./shared');
+const { saveContactMessage, sendEmail, parseRequestBody, escapeHtml } = require('./shared');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -24,10 +24,10 @@ exports.handler = async (event) => {
       'New Contact Message from St Augustine Website',
       `
         <h2>New Contact Message</h2>
-        <p><strong>Name:</strong> ${data.name}</p>
-        <p><strong>Email:</strong> ${data.email}</p>
-        <p><strong>Subject:</strong> ${data.subject}</p>
-        <p><strong>Message:</strong> ${data.message}</p>
+        <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
+        <p><strong>Subject:</strong> ${escapeHtml(data.subject)}</p>
+        <p><strong>Message:</strong> ${escapeHtml(data.message)}</p>
       `
     );
 
