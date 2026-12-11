@@ -126,7 +126,55 @@ async function saveContactMessage(data) {
   return row;
 }
 
-async function sendEmail(subject, html) {
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+function escapeCsv(value) {
+  let text = String(value ?? '');
+
+  // Prevent spreadsheet formulas when opening the downloaded CSV.
+  if (/^[=+\-@\t\r]/.test(text)) {
+    text = `'${text}`;
+  }
+
+  if ([',', '"', '\n', '\r'].some((character) => text.includes(character))) {
+    return `"${text.replaceAll('"', '""')}"`;
+  }
+
+  return text;
+}
+
+function createRegistrationCsv(data) {
+  const headers = [
+    'Full Name',
+    'Date of Birth',
+    'Grade',
+    'Parent/Guardian Name',
+    'Parent/Guardian Contact',
+    'Parent/Guardian Email',
+    'Submitted At'
+  ];
+
+  const values = [
+    data.username,
+    data.dob,
+    data.grade,
+    data.parent_name,
+    data.parent_contact,
+    data.parent_email,
+    data.created_at || new Date().toISOString()
+  ];
+
+  return `\ufeff${headers.map(escapeCsv).join(',')}\r\n${values.map(escapeCsv).join(',')}\r\n`;
+}
+
+async function sendEmail(subject, html, attachments = []) {
   if (!transporter) {
     throw new Error('Email is not configured. Add GMAIL_USER and GMAIL_APP_PASSWORD or SMTP_HOST/SMTP_USER/SMTP_PASS in Netlify environment variables.');
   }
@@ -136,7 +184,8 @@ async function sendEmail(subject, html) {
       from: `"St Augustine Website" <${EMAIL_FROM}>`,
       to: EMAIL_TO,
       subject,
-      html
+      html,
+      attachments
     });
   } catch (error) {
     throw new Error(`Failed to send email: ${error.message}`);
@@ -147,5 +196,8 @@ module.exports = {
   saveRegistration,
   saveContactMessage,
   sendEmail,
-  parseRequestBody
+  parseRequestBody,
+  escapeHtml,
+  escapeCsv,
+  createRegistrationCsv
 };

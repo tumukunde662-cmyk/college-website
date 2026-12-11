@@ -1,154 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=43a25b9e-a20b-4b16-b4a0-953adea4cfb4
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>St. Augustine International School</title>
-    <link rel="stylesheet" href="index.css">
-    <link rel="stylesheet" href="home.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Social Feed</title>
+  <link rel="stylesheet" href="tiktok.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">
-            <img src="images/logos/st-augustine-logo.svg" alt="St Augustine International School Logo">
+  <div class="tiktok-app">
+    <div class="status-bar">
+      <span id="clock">11:51</span>
+      <div class="status-icons">
+        <span class="signal">▮▮▮</span>
+        <span>⌁</span>
+        <span class="battery"></span>
+      </div>
+    </div>
+
+    <header class="feed-header">
+      <div class="feed-tabs">
+        <button>Following</button>
+        <button>Friends</button>
+        <button class="active">For You</button>
+      </div>
+      <button class="search-icon" aria-label="Search"></button>
+    </header>
+
+    <main class="video-stage">
+      <img src="images/images/julio-12.png" alt="Student working at a laptop">
+      <button class="live-button">LIVE</button>
+
+      <aside class="right-actions">
+        <div class="action profile-action">
+          <button aria-label="Creator profile"><img src="images/images/image6.png" alt="Profile"></button>
+          <button class="plus" aria-label="Follow">+</button>
         </div>
-        <ul class="nav-links">
-            <li><a href='home.html'>Home</a></li>
-            <li><a href='about.html'>About</a></li>
-            <li><a href='contact.html'>Contact</a></li>
-            <li><a href='register.html'>Register</a></li>
-        </ul>
-    </nav>
+        <div class="action">
+          <button class="like-button" aria-label="Like">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+          <span class="like-count">41.1K</span>
+        </div>
+        <div class="action">
+          <button aria-label="Comments">
+            <svg viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9z"/><circle cx="8" cy="10" r="1.2" fill="#111"/><circle cx="12" cy="10" r="1.2" fill="#111"/><circle cx="16" cy="10" r="1.2" fill="#111"/></svg>
+          </button>
+          <span>2.4K</span>
+        </div>
+        <div class="action">
+          <button aria-label="Share">
+            <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A3 3 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81A3 3 0 1 0 8 14.19l7.12 4.16A2.99 2.99 0 1 0 18 16.08z"/></svg>
+          </button>
+          <span>Share</span>
+        </div>
+      </aside>
 
-
-    <main class="page-container">
-        <section class="rosey-section">
-            <div class="hero-top">
-                <div>
-                    <span class="eyebrow">Since 1995</span>
-                    <h1>St. Augustine - A School for life</h1>
-                </div>
-                <a href="register.html" class="primary-btn">Apply Now</a>
-            </div>
-
-            <h2>Defining holistic education among the best schools in Uganda.</h2>
-
-            <p class="lead">
-                Explore one of the most exceptional schools in Kampala, where rich tradition meets a modern outlook in an unparalleled learning environment for students from early years to senior levels.
-            </p>
-
-            <div class="stat-strip">
-                <div class="stat-card">
-                    <strong>100%</strong>
-                    <span>Boarding & Day</span>
-                </div>
-                <div class="stat-card">
-                    <strong>4-18</strong>
-                    <span>Year Groups</span>
-                </div>
-                <div class="stat-card">
-                    <strong>Holistic</strong>
-                    <span>Education</span>
-                </div>
-            </div>
-
-            <div class="feature-badges">
-                <span>Values</span>
-                <span>Excellence</span>
-                <span>Discipline</span>
-                <span>Leadership</span>
-            </div>
-        </section>
+      <div class="caption">
+        <strong>Yaqoob Developer</strong>
+        <p>Water Bottle Shop — Product Show… See more</p>
+      </div>
     </main>
 
-<div class="rosey-grid">
-  <div class="rtile rspan2 rtall" data-i="0"><div class="hint">+ Main Campus<br></div><img src="images/images/welcome.jpg" alt="Main campus"><div class="rtxt">Our Campus</div></div>
-  <div class="rblue"><div class="rblue-text">Meet St. Augustine's<br><span>admissions team</span></div></div>
-  <div class="rtile" data-i="1"><div class="hint">+ 100%<br>Boarding</div><img src="images/images/outdoor.jpg" alt="Boarding students"><div class="rtxt">100% Boarding</div></div>
-  <div class="rtile" data-i="2"><div class="hint">+ C.A.S.C.</div><img src="images/images/welcome.jpg" alt="School community"><div class="rtxt">C.A.S.C.</div></div>
-  <div class="rtile rtall academic-tile" data-i="3"><div class="hint">+ Academics</div><img src="images/images/classroom.jpg" alt="Academic classroom"><div class="rtxt">Academics</div></div>
-  <div class="rtile rwide" data-i="4"><div class="hint">+ Philosophy</div><img src="images/images/outdoor.jpg" alt="School philosophy"><div class="rtxt">Our Philosophy</div></div>
-  <div class="rtile" data-i="5"><div class="hint">+ Admissions</div><img src="images/images/welcome.jpg" alt="Admissions"><div class="rtxt">Admissions</div></div>
-  <div class="rtile rspan2" data-i="6"><div class="hint">+ A typical day<br>(BENCH HERE)</div><img src="images/images/classroom.jpg" alt="Typical school day"><div class="rtxt">A typical day</div></div>
-  <div class="rtile rspan2" data-i="7"><div class="hint">+ Essential points</div><img src="images/images/outdoor.jpg" alt="School activities"><div class="rtxt">Essential points</div></div>
-  <div class="rtile" data-i="8"><div class="hint">+ Camps</div><img src="images/images/welcome.jpg" alt="School camps"><div class="rtxt">Camps</div></div>
-  <div class="rtile rwide" data-i="9"><div class="hint">+ Concert Hall</div><img src="images/images/classroom.jpg" alt="Concert hall"><div class="rtxt">Concert Hall</div></div>
-</div>
-
-<input type="file" id="fileIn" accept="image/*" class="hidden-file-input">
-
-<script src="home.js"></script>
-<section class="news-section">
-  <h2>Latest News and Events</h2>
-  <div class="news-grid">
-    <div class="news-card">
-      <img src="images/images/outdoor.jpg" alt="Students enjoying outdoor collaboration and wellbeing">
-      <div class="news-body">
-        <h3>Students Enjoy Outdoor Collaboration and Wellbeing</h3>
-        <p>A chance to connect, collaborate, and relax as students gather during lunch break...</p>
-        <small>24 October, 2024</small>
-      </div>
-    </div>
-
-    <div class="news-card">
-      <img src="images/images/welcome.jpg" alt="Students returning to campus">
-      <div class="news-body">
-        <h3>New Term Welcomes Students Back to Campus</h3>
-        <p>Students return for the new term, exploring opportunities, meeting peers and setting goals...</p>
-        <small>20 October, 2024</small>
-      </div>
-    </div>
-
-    <div class="news-card">
-      <img src="images/images/classroom.jpg" alt="Students in a science classroom">
-      <div class="news-body">
-        <h3>Innovative Learning in the Science Classroom</h3>
-        <p>Hands-on experiments and group work inspire curiosity as students explore the world around them.</p>
-        <small>15 October, 2024</small>
-      </div>
-    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item active">
+        <svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z" fill-rule="evenodd"/></svg>
+        <span>Explore</span>
+      </button>
+      <button class="create-button" aria-label="Create">+</button>
+      <button class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v15l4-3h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-4 10H8V10h8v2zm2-4H6V6h12v2z"/></svg>
+        <span>Inbox</span>
+      </button>
+      <button class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm-8 9a8 8 0 0 1 16 0H4z"/></svg>
+        <span>Me</span>
+      </button>
+    </nav>
   </div>
-
-  <div class="news-button-wrap">
-    <a href="#" class="news-button">MORE NEWS</a>
-  </div>
-
-  <section class="accreditation-strip">
-    <img src="images/images/accreditation-strip.jpg" alt="St Augustine accreditation strip">
-  </section>
-</section>
-  <footer class="main-footer">
-
-  <div class="footer-grid">
-
-    <div>
-      <strong>ST AUGUSTINE COLLEGE</strong>
-      Plot 12-14 College Rd, P.O Box 204<br>
-      Kasana, Luweero, Uganda<br>
-      +256 700 123 456<br>
-      info@staugustinecollege.sc.ug
-    </div>
-
-    <div class="footer-center">
-      <strong>QUICK LINKS</strong>
-      About Us<br>
-      Admissions<br>
-      Academics<br>
-      News • Contact
-    </div>
-
-    <div class="footer-right">
-      <strong>LEGAL</strong>
-      Privacy Policy<br>
-      Terms of Service<br>
-      Cookie Policy<br>
-      © 2024 All Rights Reserved.
-    </div>
-
-  </div>
-</footer>
+  <script src="tiktok.js"></script>
 </body>
 </html>

@@ -1,4 +1,10 @@
-const { saveRegistration, sendEmail, parseRequestBody } = require('./shared');
+const {
+  saveRegistration,
+  sendEmail,
+  parseRequestBody,
+  escapeHtml,
+  createRegistrationCsv
+} = require('./shared');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -24,13 +30,20 @@ exports.handler = async (event) => {
       'New Student Registration from St Augustine Website',
       `
         <h2>New Student Registration</h2>
-        <p><strong>Full Name:</strong> ${data.username}</p>
-        <p><strong>Date of Birth:</strong> ${data.dob}</p>
-        <p><strong>Grade:</strong> ${data.grade}</p>
-        <p><strong>Parent Name:</strong> ${data.parent_name}</p>
-        <p><strong>Parent Contact:</strong> ${data.parent_contact}</p>
-        <p><strong>Parent Email:</strong> ${data.parent_email}</p>
-      `
+        <p><strong>Full Name:</strong> ${escapeHtml(data.username)}</p>
+        <p><strong>Date of Birth:</strong> ${escapeHtml(data.dob)}</p>
+        <p><strong>Grade:</strong> ${escapeHtml(data.grade)}</p>
+        <p><strong>Parent Name:</strong> ${escapeHtml(data.parent_name)}</p>
+        <p><strong>Parent Contact:</strong> ${escapeHtml(data.parent_contact)}</p>
+        <p><strong>Parent Email:</strong> ${escapeHtml(data.parent_email)}</p>
+      `,
+      [
+        {
+          filename: `student-registration-${saved.id || 'new'}.csv`,
+          content: createRegistrationCsv(saved),
+          contentType: 'text/csv'
+        }
+      ]
     );
 
     return {

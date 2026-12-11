@@ -55,6 +55,27 @@ test('netlify shared helper falls back to SQLite when Supabase is not configured
   assert.equal(result.username, 'Fallback User');
 });
 
+test('registration CSV includes student fields without the password', () => {
+  delete require.cache[require.resolve('../netlify/functions/shared')];
+  const { createRegistrationCsv } = require('../netlify/functions/shared');
+
+  const csv = createRegistrationCsv({
+    username: '=SUM(1,2)',
+    dob: '2010-02-15',
+    grade: 'Grade 1',
+    parent_name: 'Mary Doe',
+    parent_contact: '0777777777',
+    parent_email: 'mary@example.com',
+    password: 'should-not-be-in-csv',
+    created_at: '2026-12-11 10:00:00'
+  });
+
+  assert.match(csv, /Full Name/);
+  assert.match(csv, /Parent\/Guardian Email/);
+  assert.match(csv, /'=SUM\(1,2\)/);
+  assert.doesNotMatch(csv, /should-not-be-in-csv/);
+});
+
 test('netlify email sender rejects when SMTP credentials are missing', async () => {
   delete require.cache[require.resolve('../netlify/functions/shared')];
   delete process.env.GMAIL_USER;
